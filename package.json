@@ -1,0 +1,26 @@
+{
+  "name": "elpis-demo",
+  "version": "1.0.0",
+  "description": "elpis-demo",
+  "homepage": "https://github.com/Sccccccccccccccc/elpis-demo#readme",
+  "bugs": {
+    "url": "https://github.com/Sccccccccccccccc/elpis-demo/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Sccccccccccccccc/elpis-demo.git"
+  },
+  "license": "ISC",
+  "author": "Sc",
+  "type": "commonjs",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "dev": "set \"NODE_ENV=local\" && nodemon ./server.js",
+    "beta": "set \"NODE_ENV=beta\" && node ./server.js",
+    "prod": "set \"NODE_ENV=production\" && node ./server.js"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.14"
+  }
+}
