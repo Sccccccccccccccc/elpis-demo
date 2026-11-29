@@ -18,7 +18,10 @@
     "test": "echo \"Error: no test specified\" && exit 1",
     "dev": "set \"NODE_ENV=local\" && nodemon ./server.js",
     "beta": "set \"NODE_ENV=beta\" && node ./server.js",
-    "prod": "set \"NODE_ENV=production\" && node ./server.js"
+    "prod": "set \"NODE_ENV=production\" && node ./server.js",
+
+    "build:dev": "set \"NODE_ENV=local\" && node --max_old_space_size=4096 ./build.js",
+    "build:prod": "set \"NODE_ENV=production\" && node ./build.js"
   },
   "devDependencies": {
     "nodemon": "^3.1.14"
