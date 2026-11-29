@@ -84,7 +84,10 @@ module.exports = {
                             },
                             detailPannelOption: {
                                 comType: 'inputNumber',
-                            }
+                            },
+                            searchOption: {
+                                comType: 'demoSearchItem',
+                            },
                         },
                         status: {
                             type: 'string',
@@ -172,6 +175,12 @@ module.exports = {
                             detailPannelOption: {
                                 comType: 'input',
                             }
+                        },
+                        demoItem: {
+                            type: 'string',
+                            editFormOption: {
+                                comType: 'demoFormItem',
+                            }
                         }
                     },
                     required: [ 'product_name' ],
@@ -186,6 +195,15 @@ module.exports = {
                                 comName: 'createForm'
                             },
                             type: 'primary',
+                            plain: true,
+                        },
+                        {
+                            label: 'demo展示',
+                            eventKey: 'showComponent',
+                            eventOption: {
+                                comName: 'demoComponent'
+                            },
+                            type: 'info',
                             plain: true,
                         }
                     ],
@@ -234,6 +252,9 @@ module.exports = {
                     detailPannel: {
                         mainKey: 'product_id',
                         title: '商品详情',
+                    },
+                    demoComponent: {
+                        
                     }
                 }
             }
