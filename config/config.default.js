@@ -1,3 +1,16 @@
 module.exports = {
-    name: 'elpis-demo'
+    name: 'elpis-demo',
+    // 数据库配置
+    db: {
+        // 这里只放连接池默认值，不放真实连接串：
+        //   - 本地连接串写在 config.local.js（已被 .gitignore 忽略）
+        //   - beta / production 只从环境变量读取
+        // 注意 config loader 是浅合并，环境配置里的 db 会整体覆盖这里的 db，
+        // 所以 elpis/app/extend/database.js 里也内置了同一份默认值兜底。
+        pool: {
+            max: 10,
+            connectionTimeoutMillis: 5000,
+            idleTimeoutMillis: 10000,
+        },
+    }
 }
