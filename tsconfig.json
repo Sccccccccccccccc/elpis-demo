@@ -1,0 +1,25 @@
+{
+  "compilerOptions": {
+    "module": "commonjs",
+    "moduleResolution": "node",
+    "ignoreDeprecations": "6.0",
+    "target": "ES2023",
+    "lib": ["ES2021"],
+    "experimentalDecorators": true,
+    "emitDecoratorMetadata": true,
+    "esModuleInterop": true,
+    "allowSyntheticDefaultImports": true,
+    "skipLibCheck": true,
+    "strict": false,
+    "forceConsistentCasingInFileNames": true,
+    "rootDir": "app/modules",
+    "outDir": "dist/modules",
+    "sourceMap": true,
+    "types": ["node"]
+  },
+  "include": [
+    "app/modules/**/*.ts",
+    "node_modules/@scccccccc/elpis/app/types/express.d.ts"
+  ],
+  "exclude": ["node_modules", "dist"]
+}

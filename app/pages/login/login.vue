@@ -88,8 +88,8 @@ const loading = ref(false);
 const errorText = ref('');
 
 const formModel = reactive({
-    email: '',
-    password: '',
+    email: 'admin@blog.local',
+    password: 'admin123',
 });
 
 /**

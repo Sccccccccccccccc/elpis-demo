@@ -16,17 +16,22 @@
   "main": "index.js",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
-    "dev": "set \"NODE_ENV=local\" && nodemon ./server.js",
+    "build:modules": "tsc -p tsconfig.json",
+    "build:modules:watch": "tsc -w -p tsconfig.json",
+    "dev": "npm run build:modules && concurrently -n tsc,server \"npm run build:modules:watch\" \"nodemon --watch dist/modules --delay 1 ./server.js\"",
+    "prod": "npm run build:modules && node -e \"process.env._ENV='production'; require('./server.js')\"",
     "beta": "set \"NODE_ENV=beta\" && node ./server.js",
-    "prod": "set \"NODE_ENV=production\" && node ./server.js",
-
     "build:dev": "set \"NODE_ENV=local\" && node --max_old_space_size=4096 ./build.js",
     "build:prod": "set \"NODE_ENV=production\" && node ./build.js"
   },
   "devDependencies": {
-    "nodemon": "^3.1.14"
+    "@types/node": "^24",
+    "concurrently": "^9",
+    "nodemon": "^3.1.14",
+    "typescript": "^6"
   },
   "dependencies": {
-    "jsonwebtoken": "^9.0.2"
+    "jsonwebtoken": "^9.0.2",
+    "mysql2": "^3"
   }
 }
