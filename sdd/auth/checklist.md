@@ -1,9 +1,10 @@
-# 用户登录功能 · Checklist
+# 🔐 用户登录功能 · Checklist
 
-> 项目：`elpis-demo`  
-> 版本：v2.1（实施后回填）  
-> 日期：2026-12-01  
+> 项目：`elpis-demo`
+> 版本：v2.1（实施后回填）
+> 日期：2026-12-01
 > 依据：[spec.md](./spec.md) · [tasks.md](./tasks.md)
+> 结论：✅ 除 REG-04（基线缺陷）外 P0 全通过
 
 ## 使用说明
 

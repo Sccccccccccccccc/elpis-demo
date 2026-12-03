@@ -12,13 +12,16 @@
     "skipLibCheck": true,
     "strict": false,
     "forceConsistentCasingInFileNames": true,
-    "rootDir": "app/modules",
-    "outDir": "dist/modules",
+    "rootDir": "app",
+    "outDir": "dist",
     "sourceMap": true,
     "types": ["node"]
   },
   "include": [
     "app/modules/**/*.ts",
+    "app/skills/**/*.ts",
+    "app/agents/**/*.ts",
+    "app/prompts/**/*.ts",
     "node_modules/@scccccccc/elpis/app/types/express.d.ts"
   ],
   "exclude": ["node_modules", "dist"]

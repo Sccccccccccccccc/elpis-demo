@@ -1,5 +1,7 @@
 module.exports = {
     name: 'elpis-demo',
+    // 业务时区：文章列表的「创建时间」区间按本地自然日筛选（见 sdd/article/plan.md §5）
+    timezone: 'Asia/Shanghai',
     // 数据库配置
     db: {
         // 这里只放连接池默认值，不放真实连接串：

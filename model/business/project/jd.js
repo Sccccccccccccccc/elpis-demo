@@ -12,6 +12,7 @@ module.exports = {
                 {
                 key: 'info-setting',
                 name: '店铺信息设置',
+                menuType: 'module',
                 moduleType: 'custom',
                 customConfig: {
                     path: '/todo'
@@ -20,6 +21,7 @@ module.exports = {
             {
                 key: 'logo-setting',
                 name: '店铺logo设置',
+                menuType: 'module',
                 moduleType: 'custom',
                 customConfig: {
                     path: '/todo'
