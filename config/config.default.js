@@ -1,3 +1,6 @@
+const { LocalProvider } = require('../dist/llm-providers/local.provider');
+const { MockProvider } = require('../dist/llm-providers/mock.provider');
+
 module.exports = {
     name: 'elpis-demo',
     // 业务时区：文章列表的「创建时间」区间按本地自然日筛选（见 sdd/article/plan.md §5）
@@ -14,5 +17,32 @@ module.exports = {
             connectionTimeoutMillis: 5000,
             idleTimeoutMillis: 10000,
         },
-    }
+    },
+    // AI 模型选型：这里是 ai.llm 形状的唯一真源；环境配置如需覆盖，
+    // 沿用同一套结构，apiKey 写在每个 model 里（默认配置只放占位）。
+    ai: {
+        llm: {
+            default: 'qwen',
+            models: {
+                qwen: {
+                    provider: 'openai-compatible',
+                    baseURL: 'https://dashscope.aliyuncs.com/compatible-mode/v1',
+                    model: 'qwen-plus',
+                    apiKey: 'xxxx',
+                },
+                deepseek: {
+                    provider: 'openai-compatible',
+                    baseURL: 'https://api.deepseek.com/v1',
+                    model: 'deepseek-chat',
+                    apiKey: 'xxxx',
+                },
+                mock: {
+                    use: MockProvider,
+                },
+                local: {
+                    use: LocalProvider,
+                },
+            },
+        },
+    },
 }
