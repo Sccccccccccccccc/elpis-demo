@@ -1,7 +1,7 @@
 import type {
   SkillContext,
   SkillDefinition,
-} from '@scccccccc/elpis/app/ai/skill/skill.interface';
+} from '@scccccccc/elpis';
 import { ProjectQueryService, type ProjectRecord } from './project-query.service';
 
 /** 给模型看的项目摘要：menu / schemaConfig 这类大段前端配置不进上下文 */

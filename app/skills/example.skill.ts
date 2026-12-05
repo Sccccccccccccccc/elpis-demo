@@ -1,7 +1,7 @@
 import type {
   SkillContext,
   SkillDefinition,
-} from '@scccccccc/elpis/app/ai/skill/skill.interface';
+} from '@scccccccc/elpis';
 
 const exampleSkill: SkillDefinition = {
   name: 'example',
