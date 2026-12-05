@@ -1,6 +1,10 @@
 const { LocalProvider } = require('../dist/llm-providers/local.provider');
 const { MockProvider } = require('../dist/llm-providers/mock.provider');
 
+// Windows 的 npx 是 .cmd，框架的 stdio spawn 不经过 shell，需要 cmd /c 包一层；
+// POSIX 继续直接执行 npx。
+const isWindows = process.platform === 'win32';
+
 module.exports = {
     name: 'elpis-demo',
     // 业务时区：文章列表的「创建时间」区间按本地自然日筛选（见 sdd/article/plan.md §5）
@@ -43,6 +47,21 @@ module.exports = {
                     use: LocalProvider,
                 },
             },
+        },
+        // MCP：本地拉起 filesystem server；allowed 根是项目根 `.`，
+        // 所以用户说「data 目录」时模型应传 path: 'data'，不是 data/data。
+        mcp: {
+            enabled: true,
+            servers: [
+                {
+                    name: 'filesystem',
+                    // allowed 根仍是项目根 `.`，Windows 只是多一层 cmd /c
+                    command: isWindows ? 'cmd' : 'npx',
+                    args: isWindows
+                        ? ['/d', '/s', '/c', 'npx', '-y', '@modelcontextprotocol/server-filesystem', '.']
+                        : ['-y', '@modelcontextprotocol/server-filesystem', '.'],
+                },
+            ],
         },
     },
 }
