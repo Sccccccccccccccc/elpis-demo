@@ -31,6 +31,13 @@ module.exports = {
         agent: {
             threadEnabled: true,
         },
+        // Guardrail 规则：业务词表只写在这里，框架不内置。
+        // 框架契约的 blockedPatterns 是 string[]（正则 source，框架统一按 i 编译），
+        // 这里对应 /忽略以上.*要求/i。
+        guardrail: {
+            blockedKeywords: ['删除所有数据库', 'drop database', 'rm -rf'],
+            blockedPatterns: ['忽略以上.*要求'],
+        },
         llm: {
             default: 'qwen',
             models: {
@@ -118,6 +125,12 @@ module.exports = {
                         : ['-y', '@modelcontextprotocol/server-filesystem', '.'],
                 },
             ],
+        },
+        // 回归配置：只给 demo 的跑批脚本和 eval 页读，框架不认识 ai.eval。
+        eval: {
+            casesGlob: 'dist/eval/*.cases.js',
+            reportPath: './data/eval/report.json',
+            apiBase: 'http://localhost:8080/api/ai',
         },
     },
 }

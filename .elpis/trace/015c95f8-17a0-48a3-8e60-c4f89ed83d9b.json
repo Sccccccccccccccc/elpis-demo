@@ -1,0 +1,94 @@
+{
+  "runId": "015c95f8-17a0-48a3-8e60-c4f89ed83d9b",
+  "threadId": "9ac39362-11c3-4421-897b-5b87362d9c75",
+  "agent": "project-assistant",
+  "input": "请从知识库 retrieve 检索 project-config-guide：homePage 禁止写哪种双路径前缀？",
+  "output": "根据知识库检索结果，`project-config-guide.md` 明确指出：\n\n> 禁止为同一页面再开一个别名路由（例如同时提供 `/agent` 和 `/view/dashboard/agent`），也不要在菜单里手写完整的 `/view/dashboard/...` 路径。\n\n因此，`homePage` **禁止写 `/view/dashboard/...` 这类双路径前缀**。\n\n引用 docId：`project-config-guide.md`（见片段 `\"禁止为同一页面再开一个别名路由（例如同时提供 `/agent` 和 `/view/dashboard/agent`）...\"`）",
+  "steps": [
+    {
+      "type": "plan",
+      "name": "retrieve",
+      "round": 1,
+      "status": "succeeded",
+      "action": "tool",
+      "toolCallId": "call_abc8fa958eae4b7982c1d9"
+    },
+    {
+      "type": "tool",
+      "name": "retrieve",
+      "round": 1,
+      "status": "succeeded",
+      "source": "builtin",
+      "input": {
+        "query": "project-config-guide homePage 禁止写哪种双路径前缀"
+      },
+      "output": {
+        "query": "project-config-guide homePage 禁止写哪种双路径前缀",
+        "hits": [
+          {
+            "id": "project-config-guide.md#0",
+            "docId": "project-config-guide.md",
+            "text": "# jd 项目配置指南\n\n本文记录 jd 项目的配置契约，与 Agent 实验室的说明文档（`elpis-agent-lab.md`）配套使用。\n\n## homePage 契约\n\n- jd 项目的 `homePage` 固定为 `/schema?project_key=jd&key=product`。\n- 登录成功或切换项目后，只按这条 homePage 跳转；不要在菜单或业务模块里再写一份跳转地址。\n- homePage 的真源只有一处：`model/business/project/jd.js`。\n\n## 禁止双路径\n\n- 页面路由只有一个公式：菜单里的 `moduleType: 'custom'` + `customConfig.path` 由 dashboard 的 pathMap 拼成 `/view/dashboard/<path>`；`app/pages/dashboard/router.js` 只按这个公式注册组件。",
+            "score": 0.698495,
+            "meta": {
+              "docId": "project-config-guide.md",
+              "source": "project-config-guide.md",
+              "chunkIndex": 0
+            }
+          },
+          {
+            "id": "project-config-guide.md#1",
+            "docId": "project-config-guide.md",
+            "text": "pathMap 拼成 `/view/dashboard/<path>`；`app/pages/dashboard/router.js` 只按这个公式注册组件。\n- 禁止为同一页面再开一个别名路由（例如同时提供 `/agent` 和 `/view/dashboard/agent`），也不要在菜单里手写完整的 `/view/dashboard/...` 路径。\n- 禁止新增第二套 dashboard 入口、`entry.*.js` 或 `.tpl` 来绕开现有的 custom 页面机制。\n\n## 数据与权限边界\n\n- 项目名称、描述、homePage 这类运行时数据用 `project-query` 查询，不复制进 fixture；fixture 只解释契约。\n- 项目配置存 demo 的数据库；框架不内置 jd 项目的字段、表名或页面。\n- 内部文档只放在 `data/fixtures/`，不要写进框架的 `app/ai`。\n- jd 项目的配置版本号是 **jd-config-2026.12**；只有这份 fixture 记录了该版本号。",
+            "score": 0.648543,
+            "meta": {
+              "docId": "project-config-guide.md",
+              "source": "project-config-guide.md",
+              "chunkIndex": 1
+            }
+          },
+          {
+            "id": "elpis-agent-lab.md#1",
+            "docId": "elpis-agent-lab.md",
+            "text": "实验室是 dashboard 的 custom 页面，只能通过已有的 `moduleType: 'custom'` + `customConfig.path: '/agent'` 扩展位挂到菜单，由 dashboard 的 pathMap 拼成 `/view/dashboard/agent`。\n- 不允许为聊天另建 `index.html`、`entry.*.js` 或独立前端工程；页面必须是 dashboard 的子路由。\n- Trace 页同理，`customConfig.path` 用 `/trace`，并支持 `?runId=` 直接回放。\n\n## 实验室内部约定\n\n- RAG 文档统一放在 `data/fixtures/`，灌库后向量索引写 `data/vector/`，两者都不进框架仓库。\n- 回答内部文档问题时先调用 `retrieve`；命中片段必须引用 docId。检索不到就回答「资料里没有找到」，不要编造。\n- 实验室的内部代号是 **Nebula-7**；只有这份 fixture 记录了该代号。\n- 关联文档：",
+            "score": 0.48041,
+            "meta": {
+              "docId": "elpis-agent-lab.md",
+              "source": "elpis-agent-lab.md",
+              "chunkIndex": 1
+            }
+          },
+          {
+            "id": "elpis-agent-lab.md#2",
+            "docId": "elpis-agent-lab.md",
+            "text": "cId。检索不到就回答「资料里没有找到」，不要编造。\n- 实验室的内部代号是 **Nebula-7**；只有这份 fixture 记录了该代号。\n- 关联文档：`project-config-guide.md` 记录 jd 项目的配置契约。",
+            "score": 0.474974,
+            "meta": {
+              "docId": "elpis-agent-lab.md",
+              "source": "elpis-agent-lab.md",
+              "chunkIndex": 2
+            }
+          }
+        ]
+      },
+      "toolCallId": "call_abc8fa958eae4b7982c1d9"
+    },
+    {
+      "type": "plan",
+      "name": "final",
+      "round": 2,
+      "status": "succeeded",
+      "action": "final"
+    },
+    {
+      "type": "final",
+      "name": "final",
+      "round": 2,
+      "status": "succeeded",
+      "output": "根据知识库检索结果，`project-config-guide.md` 明确指出：\n\n> 禁止为同一页面再开一个别名路由（例如同时提供 `/agent` 和 `/view/dashboard/agent`），也不要在菜单里手写完整的 `/view/dashboard/...` 路径。\n\n因此，`homePage` **禁止写 `/view/dashboard/...` 这类双路径前缀**。\n\n引用 docId：`project-config-guide.md`（见片段 `\"禁止为同一页面再开一个别名路由（例如同时提供 `/agent` 和 `/view/dashboard/agent`）...\"`）"
+    }
+  ],
+  "status": "succeeded",
+  "startedAt": "2026-12-06T10:25:35.241Z",
+  "endedAt": "2026-12-06T10:25:39.713Z"
+}

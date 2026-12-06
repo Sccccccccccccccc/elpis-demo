@@ -17,6 +17,7 @@
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
     "db:init": "node ./scripts/db-init.js",
+    "eval": "node scripts/eval.js",
     "build:modules": "tsc -p tsconfig.json",
     "build:modules:watch": "tsc -w -p tsconfig.json",
     "dev": "npm run build:modules && concurrently -n tsc,server \"npm run build:modules:watch\" \"nodemon --watch dist/modules --delay 1 ./server.js\"",

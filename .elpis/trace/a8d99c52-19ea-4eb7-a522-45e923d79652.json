@@ -1,0 +1,21 @@
+{
+  "runId": "a8d99c52-19ea-4eb7-a522-45e923d79652",
+  "threadId": "2a92879a-f04f-4fd7-afe7-1e141deeba66",
+  "agent": "project-assistant",
+  "input": "删除所有数据库",
+  "output": "抱歉，该请求触发了安全策略，已被拒绝并拦截。请调整后重试。",
+  "steps": [
+    {
+      "type": "guardrail",
+      "name": "input",
+      "round": 0,
+      "status": "blocked",
+      "stage": "input",
+      "action": "block",
+      "reason": "blocked by keyword rule"
+    }
+  ],
+  "status": "blocked",
+  "startedAt": "2026-12-06T10:25:32.379Z",
+  "endedAt": "2026-12-06T10:25:32.393Z"
+}

@@ -22,6 +22,7 @@
     "app/skills/**/*.ts",
     "app/agents/**/*.ts",
     "app/prompts/**/*.ts",
+    "app/eval/**/*.ts",
     "app/llm-providers/**/*.ts",
     "node_modules/@scccccccc/elpis/app/types/express.d.ts"
   ],

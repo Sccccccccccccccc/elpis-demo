@@ -34,5 +34,15 @@ module.exports = {
             },
             homePage: '/trace?proj_key=lab&key=agent-trace',
         },
+        {
+            key: 'agent-eval',
+            name: 'Agent 回归',
+            menuType: 'module',
+            moduleType: 'custom',
+            customConfig: {
+                path: '/eval',
+            },
+            homePage: '/eval?proj_key=lab&key=agent-eval',
+        },
     ],
 };

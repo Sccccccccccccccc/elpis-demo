@@ -54,6 +54,11 @@ export default ({ routes, siderRoutes }) => {
         beforeEnter: withProjectAlias
     })
 
+    routes.push({
+        path: '/view/dashboard/eval',
+        component: () => import('./eval/eval.vue')
+    })
+
     // 侧边栏路由
     siderRoutes.push({
         path: 'todo',
