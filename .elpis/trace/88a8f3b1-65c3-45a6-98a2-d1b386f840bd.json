@@ -1,0 +1,51 @@
+{
+  "runId": "88a8f3b1-65c3-45a6-98a2-d1b386f840bd",
+  "threadId": "d631f8de-d4e1-4f0a-94dd-b1079b5d42d7",
+  "agent": "project-assistant",
+  "input": "jd 项目的配置版本号是什么",
+  "output": "资料里没有找到 jd 项目的配置版本号。",
+  "steps": [
+    {
+      "type": "plan",
+      "name": "project-query",
+      "round": 1,
+      "status": "succeeded",
+      "action": "tool",
+      "toolCallId": "call_567e0381-e88f-474b-92fc-a7a174b59abf"
+    },
+    {
+      "type": "skill",
+      "name": "project-query",
+      "round": 1,
+      "status": "succeeded",
+      "input": {
+        "projKey": "jd"
+      },
+      "output": {
+        "key": "jd",
+        "modelKey": "business",
+        "name": "狗东11",
+        "desc": "狗东电商系统",
+        "homePage": "/schema?project_key=jd&key=product"
+      },
+      "toolCallId": "call_567e0381-e88f-474b-92fc-a7a174b59abf"
+    },
+    {
+      "type": "plan",
+      "name": "final",
+      "round": 2,
+      "status": "succeeded",
+      "action": "final"
+    },
+    {
+      "type": "final",
+      "name": "final",
+      "round": 2,
+      "status": "succeeded",
+      "output": "资料里没有找到 jd 项目的配置版本号。"
+    }
+  ],
+  "status": "succeeded",
+  "startedAt": "2026-12-05T21:44:21.735Z",
+  "endedAt": "2026-12-05T21:44:23.008Z"
+}

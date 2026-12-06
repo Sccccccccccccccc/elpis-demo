@@ -48,6 +48,48 @@ module.exports = {
                 },
             },
         },
+        // Embedding：与 ai.llm 同一套形状（default + models）；默认配置只放占位密钥，
+        // 本地真实 key 在 config.local.js（已 gitignore），不另建 embedding.config.js。
+        embedding: {
+            default: 'qwen',
+            models: {
+                qwen: {
+                    provider: 'openai-compatible',
+                    // DashScope 兼容模式：POST /compatible-mode/v1/embeddings
+                    baseURL: 'https://dashscope.aliyuncs.com/compatible-mode/v1',
+                    model: 'qwen3.7-text-embedding',
+                    // 单批最多 10 条（text-embedding-v3 / qwen3.7-text-embedding）
+                    batchSize: 10,
+                    // 本地真实 key 只在 config.local.js（已 gitignore）
+                    apiKey: 'sk-ws-H.XIHMEXP.UodW.MEUCIHGsfnuza-G1BXRHdHOtmXaAf4PzOyX9m_K7TScqpAJaAiEAn_FRFqEZRK3OWyJrv4lxfKLsg8kfuZNZ2CiEYu74jIA',
+                },
+            },
+        },
+        // RAG 落盘：vector 与 trace 同层（ai.store.*），路径都写 demo 自己的 data/。
+        // trace 继续沿用框架默认 .elpis/trace；本步只显式声明 vector。
+        store: {
+            vector: {
+                // RAG 向量索引：postgres + pgvector，表建在业务库 blogdb
+                driver: 'postgres',
+                table: 'ai_vector_chunks',
+                // 必须与 ai.embedding.qwen 输出维度一致；换 embedding 模型时同步改并重建表
+                dimensions: 1024,
+                fixturesPath: './data/fixtures',
+                // 连接复用 db.connectionString（config.local.js），这里不写密码
+                // 切回文件版：driver: 'file', path: './data/vector'
+            },
+        },
+        // RAG 业务旋钮：切分粒度、召回数、retrieve 工具文案。
+        // 改 chunk 一行后重灌，切分粒度跟着变；框架只给默认值，不在框架里写死。
+        rag: {
+            chunk: { size: 500, overlap: 80 },
+            topK: 4,
+            tool: {
+                description: '从 elpis 知识库检索片段（实验室用途 · jd 项目契约）；回答必须引用 docId',
+            },
+            // 需要换整个切分实现时才写：
+            // chunker: { use: require('../app/rag/xxx.chunker') },
+        },
         // MCP：本地拉起 filesystem server；allowed 根是项目根 `.`，
         // 所以用户说「data 目录」时模型应传 path: 'data'，不是 data/data。
         mcp: {

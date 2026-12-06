@@ -1,0 +1,47 @@
+{
+  "runId": "368a6d1d-6074-451b-b9ab-5ae6b74976e9",
+  "threadId": "47bf4280-c245-4f3c-977b-f8bc172959ef",
+  "agent": "project-assistant",
+  "input": "Nebula-7 是什么",
+  "output": "资料里没有找到项目 Nebula-7 的配置信息。",
+  "steps": [
+    {
+      "type": "plan",
+      "name": "project-query",
+      "round": 1,
+      "status": "succeeded",
+      "action": "tool",
+      "toolCallId": "call_7e1f600e-7384-47ce-ae2e-1b2094f1fad7"
+    },
+    {
+      "type": "skill",
+      "name": "project-query",
+      "round": 1,
+      "status": "succeeded",
+      "input": {
+        "projKey": "Nebula-7"
+      },
+      "output": {
+        "error": "未找到项目 projKey：Nebula-7"
+      },
+      "toolCallId": "call_7e1f600e-7384-47ce-ae2e-1b2094f1fad7"
+    },
+    {
+      "type": "plan",
+      "name": "final",
+      "round": 2,
+      "status": "succeeded",
+      "action": "final"
+    },
+    {
+      "type": "final",
+      "name": "final",
+      "round": 2,
+      "status": "succeeded",
+      "output": "资料里没有找到项目 Nebula-7 的配置信息。"
+    }
+  ],
+  "status": "succeeded",
+  "startedAt": "2026-12-05T21:46:35.916Z",
+  "endedAt": "2026-12-05T21:46:37.334Z"
+}
