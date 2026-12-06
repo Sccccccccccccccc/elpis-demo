@@ -9,3 +9,6 @@ logs/
 # RAG 向量索引（可由 data/fixtures 重新灌库，不入库）
 data/vector/*
 !data/vector/.gitkeep
+
+# Thread 记忆 checkpoint（运行期落盘，不入库）
+data/memory/*.json
