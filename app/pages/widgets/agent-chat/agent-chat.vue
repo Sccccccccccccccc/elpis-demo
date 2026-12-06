@@ -5,10 +5,18 @@
                 <h2 class="agent-chat__title">Agent 对话</h2>
                 <p class="agent-chat__subtitle">当前 Agent：{{ agentName || '默认 Agent' }}</p>
             </div>
-            <span v-if="loading" class="agent-chat__status" role="status">
-                <span class="agent-chat__spinner" aria-hidden="true"></span>
-                正在执行…
-            </span>
+            <div class="agent-chat__header-actions">
+                <button
+                    v-if="messages.length && !loading"
+                    type="button"
+                    class="agent-chat__reset"
+                    @click="resetConversation"
+                >新会话</button>
+                <span v-if="loading" class="agent-chat__status" role="status">
+                    <span class="agent-chat__spinner" aria-hidden="true"></span>
+                    正在执行…
+                </span>
+            </div>
         </header>
 
         <div ref="listRef" class="agent-chat__list" role="log" aria-label="对话记录">
@@ -137,7 +145,7 @@
 </template>
 
 <script setup>
-import { computed, nextTick, onBeforeUnmount, reactive, ref } from 'vue';
+import { computed, nextTick, onBeforeUnmount, reactive, ref, watch } from 'vue';
 import ToolCallCard from '../tool-call-card/tool-call-card.vue';
 import { streamAgentRun } from './sse-client.js';
 
@@ -150,6 +158,11 @@ const props = defineProps({
         type: String,
         default: '/api/ai',
     },
+    // 服务端 config 的 ai.agent.threadEnabled：true 维护多轮记忆，false 关闭
+    threadEnabled: {
+        type: Boolean,
+        default: false,
+    },
 });
 
 const emit = defineEmits(['run-complete']);
@@ -161,11 +174,109 @@ const loading = ref(false);
 const stopRequested = ref(false);
 const listRef = ref(null);
 const inputRef = ref(null);
+const threadId = ref('');
 
 let abortController = null;
 let messageSeq = 0;
 
 const canSend = computed(() => !loading.value && input.value.trim().length > 0);
+const threadStorageKey = computed(() => `elpis-agent-thread:${props.agentName}`);
+
+function readStoredThreadId(key) {
+    if (typeof window === 'undefined') {
+        return '';
+    }
+
+    try {
+        return window.sessionStorage.getItem(key) || '';
+    } catch {
+        return '';
+    }
+}
+
+function writeStoredThreadId(key, value) {
+    if (typeof window === 'undefined') {
+        return;
+    }
+
+    try {
+        window.sessionStorage.setItem(key, value);
+    } catch {
+        // 隐私模式等场景 sessionStorage 不可用，只保留内存态
+    }
+}
+
+function removeStoredThreadId(key) {
+    if (typeof window === 'undefined') {
+        return;
+    }
+
+    try {
+        window.sessionStorage.removeItem(key);
+    } catch {
+        // 忽略：清不掉也不影响本次会话
+    }
+}
+
+/**
+ * threadId 跟着 agentName 走：同一 agent 复用同一个 thread。
+ * threadEnabled=false 时不维护，sessionStorage 只作多轮会话的恢复点。
+ */
+function loadThreadId() {
+    if (!props.threadEnabled) {
+        threadId.value = '';
+        return threadId.value;
+    }
+
+    threadId.value = readStoredThreadId(threadStorageKey.value);
+
+    return threadId.value;
+}
+
+function saveThreadId(value) {
+    const nextThreadId = typeof value === 'string' ? value.trim() : '';
+
+    if (!nextThreadId || !props.threadEnabled) {
+        return;
+    }
+
+    threadId.value = nextThreadId;
+    writeStoredThreadId(threadStorageKey.value, nextThreadId);
+}
+
+/** submit 前调用：等一帧让 props / watch 稳定，再补读一次 storage */
+async function ensureThreadIdLoaded() {
+    await nextTick();
+
+    if (!props.threadEnabled) {
+        return '';
+    }
+
+    if (!threadId.value) {
+        loadThreadId();
+    }
+
+    return threadId.value;
+}
+
+/** 清空当前会话；开了多轮记忆时连 threadId 一起清掉，下一条消息开新 thread */
+function resetConversation() {
+    messages.value = [];
+    threadId.value = '';
+    formError.value = '';
+
+    if (props.threadEnabled) {
+        removeStoredThreadId(threadStorageKey.value);
+    }
+}
+
+watch(
+    [() => props.threadEnabled, () => props.agentName],
+    () => {
+        loadThreadId();
+    },
+    { immediate: true },
+);
 
 function nextMessageId() {
     messageSeq += 1;
@@ -372,6 +483,11 @@ function applyDone(message, payload) {
         message.runId = data.runId;
     }
 
+    // 服务端缺省创建 thread 时把 id 回传，写进 sessionStorage 供下一轮复用
+    if (typeof data.threadId === 'string' && data.threadId) {
+        saveThreadId(data.threadId);
+    }
+
     // 合同：正文以 done.output 为准，不用 delta 拼接结果覆盖它
     if (typeof data.output === 'string') {
         message.text = data.output;
@@ -454,10 +570,14 @@ async function send() {
     abortController = controller;
 
     try {
+        // submit 前确保 threadId 已经读出来；threadEnabled=false 时返回空
+        const runThreadId = await ensureThreadIdLoaded();
+
         await streamAgentRun({
             apiBase: props.apiBase,
             agent: props.agentName,
             input: text,
+            threadId: runThreadId,
             signal: controller.signal,
             onEvent(event, data) {
                 if (event === 'delta') {
@@ -598,6 +718,31 @@ onBeforeUnmount(() => {
 
 .agent-chat__heading {
     min-width: 0;
+}
+
+.agent-chat__header-actions {
+    display: flex;
+    align-items: center;
+    flex: 0 0 auto;
+    gap: 8px;
+}
+
+.agent-chat__reset {
+    padding: 4px 10px;
+    border: 1px solid var(--ac-border);
+    border-radius: 8px;
+    background: #ffffff;
+    color: var(--ac-muted);
+    font: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.5;
+    cursor: pointer;
+}
+
+.agent-chat__reset:hover {
+    border-color: #9ca3af;
+    color: #1f2937;
 }
 
 .agent-chat__title {
@@ -968,6 +1113,7 @@ onBeforeUnmount(() => {
 
 .agent-chat__send:focus-visible,
 .agent-chat__stop:focus-visible,
+.agent-chat__reset:focus-visible,
 .agent-chat__input:focus-visible {
     outline: 2px solid #2563eb;
     outline-offset: 2px;

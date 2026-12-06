@@ -178,13 +178,20 @@ async function consumeEventStream(body, onEvent) {
  * @param {string} options.apiBase   默认 /api/ai
  * @param {string} options.agent     agent 名（由组件 prop 传入）
  * @param {string} options.input     用户输入
+ * @param {string} [options.threadId] 多轮记忆的 threadId；有则带上，缺省由服务端新建
  * @param {AbortSignal} [options.signal]
  * @param {(event: string, data: any) => void} options.onEvent
  * @returns {Promise<void>}
  */
-export async function streamAgentRun({ apiBase, agent, input, signal, onEvent }) {
+export async function streamAgentRun({ apiBase, agent, input, threadId, signal, onEvent }) {
     const headers = buildSignedHeaders();
     const url = `${normalizeApiBase(apiBase)}/agent/run/stream`;
+    const body = { agent, input };
+    const normalizedThreadId = typeof threadId === 'string' ? threadId.trim() : '';
+
+    if (normalizedThreadId) {
+        body.threadId = normalizedThreadId;
+    }
 
     let response;
 
@@ -192,7 +199,7 @@ export async function streamAgentRun({ apiBase, agent, input, signal, onEvent })
         response = await fetch(url, {
             method: 'POST',
             headers,
-            body: JSON.stringify({ agent, input }),
+            body: JSON.stringify(body),
             credentials: 'include',
             signal,
         });

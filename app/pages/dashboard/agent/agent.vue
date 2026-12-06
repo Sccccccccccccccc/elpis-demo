@@ -25,6 +25,7 @@
             <agent-chat
                 :agent-name="AGENT_NAME"
                 :api-base="API_BASE"
+                :thread-enabled="threadEnabled"
                 @run-complete="onRunComplete"
             />
         </div>
@@ -41,6 +42,24 @@ const API_BASE = '/api/ai';
 
 const route = useRoute();
 const router = useRouter();
+
+// 多轮记忆开关来自服务端 config（config.default.js + local/beta/prod 覆盖），
+// 由 entry.tpl 注入 window.elpisConfig；未注入时按框架默认 true 处理。
+function readThreadEnabled() {
+    if (typeof window === 'undefined') {
+        return true;
+    }
+
+    const config = window.elpisConfig;
+
+    if (!config || !config.ai || !config.ai.agent) {
+        return true;
+    }
+
+    return config.ai.agent.threadEnabled !== false;
+}
+
+const threadEnabled = readThreadEnabled();
 
 const lastRunId = ref('');
 const copyState = ref('');

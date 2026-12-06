@@ -25,6 +25,12 @@ module.exports = {
     // AI 模型选型：这里是 ai.llm 形状的唯一真源；环境配置如需覆盖，
     // 沿用同一套结构，apiKey 写在每个 model 里（默认配置只放占位）。
     ai: {
+        // Agent 对话行为：threadEnabled=true 时前端维护 threadId，走 Thread / Checkpoint。
+        // 框架 config.default.js 给了 true 的默认值，这里显式声明业务选择；
+        // local / beta / prod 可各自覆盖。
+        agent: {
+            threadEnabled: true,
+        },
         llm: {
             default: 'qwen',
             models: {
@@ -65,8 +71,8 @@ module.exports = {
                 },
             },
         },
-        // RAG 落盘：vector 与 trace 同层（ai.store.*），路径都写 demo 自己的 data/。
-        // trace 继续沿用框架默认 .elpis/trace；本步只显式声明 vector。
+        // RAG / 记忆落盘：vector 与 trace 同层（ai.store.*），路径都写 demo 自己的 data/。
+        // trace 继续沿用框架默认 .elpis/trace；本步只显式声明 vector / memory。
         store: {
             vector: {
                 // RAG 向量索引：postgres + pgvector，表建在业务库 blogdb
@@ -77,6 +83,14 @@ module.exports = {
                 fixturesPath: './data/fixtures',
                 // 连接复用 db.connectionString（config.local.js），这里不写密码
                 // 切回文件版：driver: 'file', path: './data/vector'
+            },
+            // Thread / Checkpoint：每个 thread 一个 JSON，重启后同 threadId 仍能接着聊。
+            // 框架只读这个 path 落盘，不内置目录；driver 目前只有 file。
+            memory: {
+                driver: 'file',
+                path: './data/memory',
+                // 滑动窗口：最多保留最近 20 条 messages（ThreadService.truncate 读取）
+                maxTurns: 20,
             },
         },
         // RAG 业务旋钮：切分粒度、召回数、retrieve 工具文案。
